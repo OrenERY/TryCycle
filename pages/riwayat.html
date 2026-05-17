@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TryCycle - Riwayat Pengiriman</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .sidebar-bg { background-color: #114224; }
+        .sidebar-active { background-color: #1b532f; }
+        .text-green-brand { color: #2e864b; }
+        .bg-green-brand { background-color: #2e864b; }
+        .bg-green-brand-hover:hover { background-color: #23693a; }
+        /* Hide scrollbar for clean look */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        /* Timeline line styling */
+        .timeline-line {
+            position: absolute;
+            left: 5px;
+            top: 20px;
+            bottom: 20px;
+            width: 2px;
+            background-color: #e2e8f0;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden text-gray-800">
+
+    <!-- Sidebar -->
+    <aside class="sidebar-bg w-64 flex-shrink-0 hidden md:flex flex-col text-white transition-all duration-300 relative z-20">
+        <!-- Logo -->
+        <div class="h-20 flex items-center px-6">
+            <div class="flex items-center space-x-3">
+                <img src="../assets/images/maskot%20TryCycle.png" alt="Maskot TryCycle" class="w-8 h-8 object-contain">
+                <span class="text-xl font-bold tracking-wide">TryCycle</span>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 px-4 py-4 space-y-2 overflow-y-auto">
+            <a href="beranda.html" class="flex items-center px-4 py-3 rounded-xl text-sm font-medium text-gray-300 hover:bg-white/10 hover:text-white transition-colors">
+                <svg class="w-5 h-5 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                Home
+            </a>
+            <a href="tc_drop.html" class="flex items-center px-4 py-3 rounded-xl text-sm font-medium text-gray-300 hover:bg-white/10 hover:text-white transition-colors">
+                <svg class="w-5 h-5 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                Tc Drop
+            </a>
+            <a href="rewards.html" class="flex items-center px-4 py-3 rounded-xl text-sm font-medium text-gray-300 hover:bg-white/10 hover:text-white transition-colors">
+                <svg class="w-5 h-5 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path></svg>
+                Rewards
+            </a>
+            <a href="riwayat.html" class="sidebar-active flex items-center px-4 py-3 rounded-xl text-sm font-medium transition-colors text-white">
+                <svg class="w-5 h-5 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Riwayat
+            </a>
+            <a href="#" class="flex items-center px-4 py-3 rounded-xl text-sm font-medium text-gray-300 hover:bg-white/10 hover:text-white transition-colors">
+                <svg class="w-5 h-5 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477-4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                Edukasi
+            </a>
+            <a href="chat.html" class="flex items-center px-4 py-3 rounded-xl text-sm font-medium text-gray-300 hover:bg-white/10 hover:text-white transition-colors">
+                <svg class="w-5 h-5 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                chat
+            </a>
+        </nav>
+
+        <!-- Invite Banner -->
+        <div class="p-6">
+            <div class="bg-[#1b532f] rounded-2xl p-5 text-center relative overflow-hidden">
+                <h4 class="font-bold mb-2 text-sm text-white">Ajak teman dapatkan poin!</h4>
+                <p class="text-xs text-gray-300 mb-4 px-2">Undang temanmu untuk bergabung dan dapatkan poin tambahan.</p>
+                <button class="bg-green-brand bg-green-brand-hover w-full py-2.5 rounded-lg text-sm font-semibold transition-colors shadow-sm">
+                    Undang Teman
+                </button>
+                <div class="mt-4 flex justify-center">
+                    <img src="../assets/images/maskot%20TryCycle.png" alt="Maskot TryCycle" class="w-20 h-auto object-contain">
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col h-full relative z-10 w-full">
+        <!-- Header -->
+        <header class="h-20 bg-white shadow-sm flex items-center justify-between px-6 lg:px-10 z-20 sticky top-0">
+            <div class="flex items-center">
+                <button class="md:hidden mr-4 text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                <div class="hidden sm:flex items-center text-gray-600 font-medium">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Riwayat
+                </div>
+            </div>
+
+            <div class="flex-1 max-w-xl mx-4 lg:mx-12">
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </div>
+                    <input type="text" id="global-search" placeholder="Search... (Coba 'drop off', 'pickup', 'reward')" class="w-full pl-11 pr-4 py-2.5 rounded-full border border-gray-200 bg-gray-50 focus:bg-white focus:border-green-400 focus:ring-2 focus:ring-green-100 outline-none transition-all text-sm">
+                </div>
+            </div>
+
+            <div class="flex items-center">
+                <div class="hidden sm:block text-right mr-3">
+                    <p class="text-sm font-bold text-gray-800">Aris Siganteng</p>
+                    <p class="text-xs text-gray-500">Pengumpul Idaman</p>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-gray-300 flex-shrink-0 border-2 border-white shadow-sm overflow-hidden">
+                    <div class="w-full h-full bg-gray-300"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="flex-1 overflow-y-auto p-6 lg:p-8">
+            <div class="flex flex-col lg:flex-row gap-8 max-w-7xl mx-auto">
+                
+                <!-- Left Column (Summary) -->
+                <div class="w-full lg:w-[350px] shrink-0">
+                    <div class="bg-white rounded-3xl border border-gray-200 p-6 flex flex-col shadow-sm">
+                        <!-- Heading -->
+                        <h2 class="text-xl font-bold text-gray-900 mb-2">Riwayat</h2>
+                        <p class="text-sm text-gray-500 mb-6 leading-relaxed">Lihat semua riwayat pengiriman paket kamu dengan mudah</p>
+                        
+                        <!-- Illustration Placeholder (Courier) -->
+                        <div class="w-full h-48 bg-[#dcfce7] rounded-2xl mb-6 flex items-center justify-center border border-green-200">
+                            <!-- SVG Placeholder for courier illustration to keep it clean -->
+                            <div class="text-green-600 font-bold text-sm text-center">
+                                <svg class="w-16 h-16 mx-auto mb-2 opacity-80" fill="currentColor" viewBox="0 0 20 20"><path d="M8 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM15 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"></path><path d="M3 4a1 1 0 00-1 1v10a1 1 0 001 1h1.05a2.5 2.5 0 014.9 0H10a1 1 0 001-1V5a1 1 0 00-1-1H3zM14 7a1 1 0 00-1 1v6.05A2.5 2.5 0 0115.95 16H17a1 1 0 001-1v-5a1 1 0 00-.293-.707l-2-2A1 1 0 0015 7h-1z"></path></svg>
+                                [ Ilustrasi Kurir ]
+                            </div>
+                        </div>
+
+                        <!-- Summary Cards -->
+                        <div class="bg-green-50 rounded-2xl p-4 border border-green-100">
+                            <h3 class="font-bold text-gray-900 text-sm mb-3">Ringkasan Pengiriman</h3>
+                            <div class="grid grid-cols-2 gap-3">
+                                <!-- Card -->
+                                <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-sm flex items-center">
+                                    <div class="w-8 h-8 rounded-lg bg-orange-100 text-orange-500 flex items-center justify-center mr-3">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-[10px] text-gray-500 font-semibold mb-0.5">Total Pengiriman</p>
+                                        <p class="text-sm font-black text-gray-900 leading-none">128 <span class="font-medium text-xs">Paket</span></p>
+                                    </div>
+                                </div>
+                                <!-- Card -->
+                                <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-sm flex items-center">
+                                    <div class="w-8 h-8 rounded-lg bg-green-100 text-green-600 flex items-center justify-center mr-3">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-[10px] text-gray-500 font-semibold mb-0.5">Selesai</p>
+                                        <p class="text-sm font-black text-gray-900 leading-none">110 <span class="font-medium text-xs">Paket</span></p>
+                                    </div>
+                                </div>
+                                <!-- Card -->
+                                <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-sm flex items-center">
+                                    <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-500 flex items-center justify-center mr-3">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-[10px] text-gray-500 font-semibold mb-0.5">Dalam Proses</p>
+                                        <p class="text-sm font-black text-gray-900 leading-none">8 <span class="font-medium text-xs">Paket</span></p>
+                                    </div>
+                                </div>
+                                <!-- Card -->
+                                <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-sm flex items-center">
+                                    <div class="w-8 h-8 rounded-lg bg-red-100 text-red-500 flex items-center justify-center mr-3">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-[10px] text-gray-500 font-semibold mb-0.5">Dibatalkan</p>
+                                        <p class="text-sm font-black text-gray-900 leading-none">10 <span class="font-medium text-xs">Paket</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Right Column (List) -->
+                <div class="flex-1">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Riwayat Pengiriman</h2>
+                    
+                    <!-- Tabs -->
+                    <div class="flex space-x-6 border-b border-gray-200 mb-6 overflow-x-auto" id="riwayat-tabs">
+                        <button data-target="semua" class="pb-3 border-b-2 border-green-brand text-gray-900 font-bold text-base whitespace-nowrap">Semua</button>
+                        <button data-target="selesai" class="pb-3 border-b-2 border-transparent text-gray-500 hover:text-gray-800 font-semibold text-base whitespace-nowrap transition-colors">Selesai</button>
+                        <button data-target="dibatalkan" class="pb-3 border-b-2 border-transparent text-gray-500 hover:text-gray-800 font-semibold text-base whitespace-nowrap transition-colors">Dibatalkan</button>
+                        <button data-target="proses" class="pb-3 border-b-2 border-transparent text-gray-500 hover:text-gray-800 font-semibold text-base whitespace-nowrap transition-colors">Dalam Progres</button>
+                    </div>
+
+                    <!-- List Items -->
+                    <div class="space-y-4 mb-8" id="riwayat-cards">
+                        
+                        <!-- Item: Selesai -->
+                        <div class="relative z-10">
+                            <div data-category="selesai" class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm flex flex-col md:flex-row items-center hover:shadow-md transition-shadow relative z-10">
+                            <!-- Left Icon -->
+                            <div class="w-14 h-14 bg-green-100 text-green-600 rounded-xl flex items-center justify-center shrink-0 mb-4 md:mb-0 md:mr-5">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                            </div>
+                            
+                            <!-- Middle Details -->
+                            <div class="flex-1 w-full grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
+                                <div>
+                                    <h4 class="font-bold text-sm text-gray-900 mb-1">TCD-230660121090</h4>
+                                    <p class="text-xs text-gray-500 mb-2">01 Mei 2024, 10.00</p>
+                                    <p class="font-bold text-sm text-gray-800">Angkrek Unsap</p>
+                                    <p class="text-xs text-gray-500">Jl.Agkrek Situ No.19</p>
+                                </div>
+                                <div class="relative pl-6">
+                                    <div class="timeline-line"></div>
+                                    <div class="mb-4 relative">
+                                        <div class="w-2.5 h-2.5 bg-green-500 rounded-full absolute -left-[27px] top-1 z-10 outline outline-4 outline-white"></div>
+                                        <p class="text-xs text-gray-800">Jl.Agkrek Situ No.19</p>
+                                    </div>
+                                    <div class="mb-2 relative">
+                                        <div class="w-2.5 h-2.5 bg-white border-2 border-gray-300 rounded-full absolute -left-[27px] top-1 z-10"></div>
+                                        <p class="text-xs text-gray-800">Sumedang Utara</p>
+                                    </div>
+                                    <div class="flex items-center text-xs text-gray-600 mt-3 font-medium">
+                                        <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                                        1 Kg 30×30×30 cm
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Actions -->
+                            <div class="shrink-0 flex flex-col items-center md:items-end w-full md:w-auto mt-4 md:mt-0 pl-0 md:pl-4">
+                                <span class="bg-green-50 text-green-700 border border-green-200 px-3 py-1 rounded-full text-[10px] font-bold mb-4">Selesai</span>
+                                <p class="font-black text-gray-900 text-lg mb-3">Rp 15.000</p>
+                                <button onclick="toggleDetail(this)" class="w-full md:w-auto border border-gray-300 hover:border-gray-400 text-gray-700 text-xs font-bold py-2 px-4 rounded-lg transition-colors bg-white">
+                                    Lihat Detail &gt;
+                                </button>
+                            </div>
+                            </div>
+                            <div class="detail-content hidden bg-gray-50 border border-gray-200 border-t-0 rounded-b-2xl p-5 -mt-6 pt-8 text-sm text-gray-700 shadow-inner relative z-0">
+                                <p class="font-bold mb-2">Detail Transaksi (TCD-230660121090):</p>
+                                <div class="grid grid-cols-2 gap-4 text-xs">
+                                    <div><span class="text-gray-500">Jenis:</span> Kertas & Kardus</div>
+                                    <div><span class="text-gray-500">Berat:</span> 1 Kg</div>
+                                    <div><span class="text-gray-500">Kurir:</span> Bpk. Jajang</div>
+                                    <div><span class="text-gray-500">Reward:</span> 15.000 Poin</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item: Dalam Proses -->
+                        <div class="relative z-10">
+                            <div data-category="proses" class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm flex flex-col md:flex-row items-center hover:shadow-md transition-shadow relative z-10">
+                            <div class="w-14 h-14 bg-yellow-50 text-yellow-500 rounded-xl flex items-center justify-center shrink-0 mb-4 md:mb-0 md:mr-5 border border-yellow-100">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <div class="flex-1 w-full grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
+                                <div>
+                                    <h4 class="font-bold text-sm text-gray-900 mb-1">TCD-230660121090</h4>
+                                    <p class="text-xs text-gray-500 mb-2">01 Mei 2024, 10.00</p>
+                                    <p class="font-bold text-sm text-gray-800">Angkrek Unsap</p>
+                                    <p class="text-xs text-gray-500">Jl.Agkrek Situ No.19</p>
+                                </div>
+                                <div class="relative pl-6">
+                                    <div class="timeline-line"></div>
+                                    <div class="mb-4 relative">
+                                        <div class="w-2.5 h-2.5 bg-green-500 rounded-full absolute -left-[27px] top-1 z-10 outline outline-4 outline-white"></div>
+                                        <p class="text-xs text-gray-800">Jl.Agkrek Situ No.19</p>
+                                    </div>
+                                    <div class="mb-2 relative">
+                                        <div class="w-2.5 h-2.5 bg-white border-2 border-gray-300 rounded-full absolute -left-[27px] top-1 z-10"></div>
+                                        <p class="text-xs text-gray-800">Sumedang Utara</p>
+                                    </div>
+                                    <div class="flex items-center text-xs text-gray-600 mt-3 font-medium">
+                                        <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                                        1 Kg 30×30×30 cm
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="shrink-0 flex flex-col items-center md:items-end w-full md:w-auto mt-4 md:mt-0 pl-0 md:pl-4">
+                                <span class="bg-yellow-100 text-yellow-700 border border-yellow-200 px-3 py-1 rounded-full text-[10px] font-bold mb-4">Dalam Proses</span>
+                                <p class="font-black text-gray-900 text-lg mb-3">Rp 15.000</p>
+                                <button onclick="toggleDetail(this)" class="w-full md:w-auto border border-gray-300 hover:border-gray-400 text-gray-700 text-xs font-bold py-2 px-4 rounded-lg transition-colors bg-white">
+                                    Lihat Detail &gt;
+                                </button>
+                            </div>
+                            </div>
+                            <div class="detail-content hidden bg-gray-50 border border-gray-200 border-t-0 rounded-b-2xl p-5 -mt-6 pt-8 text-sm text-gray-700 shadow-inner relative z-0">
+                                <p class="font-bold mb-2">Detail Transaksi (TCD-230660121091):</p>
+                                <div class="grid grid-cols-2 gap-4 text-xs">
+                                    <div><span class="text-gray-500">Jenis:</span> Botol Plastik</div>
+                                    <div><span class="text-gray-500">Berat:</span> 2 Kg</div>
+                                    <div><span class="text-gray-500">Kurir:</span> Asep M</div>
+                                    <div><span class="text-gray-500">Reward:</span> Menunggu Penimbangan</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item: Selesai -->
+                        <div class="relative z-10">
+                            <div data-category="selesai" class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm flex flex-col md:flex-row items-center hover:shadow-md transition-shadow relative z-10">
+                            <div class="w-14 h-14 bg-green-100 text-green-600 rounded-xl flex items-center justify-center shrink-0 mb-4 md:mb-0 md:mr-5">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                            </div>
+                            <div class="flex-1 w-full grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
+                                <div>
+                                    <h4 class="font-bold text-sm text-gray-900 mb-1">TCD-230660121090</h4>
+                                    <p class="text-xs text-gray-500 mb-2">01 Mei 2024, 10.00</p>
+                                    <p class="font-bold text-sm text-gray-800">Angkrek Unsap</p>
+                                    <p class="text-xs text-gray-500">Jl.Agkrek Situ No.19</p>
+                                </div>
+                                <div class="relative pl-6">
+                                    <div class="timeline-line"></div>
+                                    <div class="mb-4 relative">
+                                        <div class="w-2.5 h-2.5 bg-green-500 rounded-full absolute -left-[27px] top-1 z-10 outline outline-4 outline-white"></div>
+                                        <p class="text-xs text-gray-800">Jl.Agkrek Situ No.19</p>
+                                    </div>
+                                    <div class="mb-2 relative">
+                                        <div class="w-2.5 h-2.5 bg-white border-2 border-gray-300 rounded-full absolute -left-[27px] top-1 z-10"></div>
+                                        <p class="text-xs text-gray-800">Sumedang Utara</p>
+                                    </div>
+                                    <div class="flex items-center text-xs text-gray-600 mt-3 font-medium">
+                                        <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                                        1 Kg 30×30×30 cm
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="shrink-0 flex flex-col items-center md:items-end w-full md:w-auto mt-4 md:mt-0 pl-0 md:pl-4">
+                                <span class="bg-green-50 text-green-700 border border-green-200 px-3 py-1 rounded-full text-[10px] font-bold mb-4">Selesai</span>
+                                <p class="font-black text-gray-900 text-lg mb-3">Rp 15.000</p>
+                                <button onclick="toggleDetail(this)" class="w-full md:w-auto border border-gray-300 hover:border-gray-400 text-gray-700 text-xs font-bold py-2 px-4 rounded-lg transition-colors bg-white">
+                                    Lihat Detail &gt;
+                                </button>
+                            </div>
+                            </div>
+                            <div class="detail-content hidden bg-gray-50 border border-gray-200 border-t-0 rounded-b-2xl p-5 -mt-6 pt-8 text-sm text-gray-700 shadow-inner relative z-0">
+                                <p class="font-bold mb-2">Detail Transaksi (TCD-230660121088):</p>
+                                <div class="grid grid-cols-2 gap-4 text-xs">
+                                    <div><span class="text-gray-500">Jenis:</span> Besi / Logam</div>
+                                    <div><span class="text-gray-500">Berat:</span> 5 Kg</div>
+                                    <div><span class="text-gray-500">Kurir:</span> Yanto S</div>
+                                    <div><span class="text-gray-500">Reward:</span> 50.000 Poin</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item: Dibatalkan -->
+                        <div class="relative z-10">
+                            <div data-category="dibatalkan" class="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm flex flex-col md:flex-row items-center hover:shadow-md transition-shadow relative z-10">
+                            <div class="w-14 h-14 bg-red-50 text-red-500 border border-red-100 rounded-xl flex items-center justify-center shrink-0 mb-4 md:mb-0 md:mr-5">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            </div>
+                            <div class="flex-1 w-full grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
+                                <div>
+                                    <h4 class="font-bold text-sm text-gray-900 mb-1">TCD-230660121090</h4>
+                                    <p class="text-xs text-gray-500 mb-2">01 Mei 2024, 10.00</p>
+                                    <p class="font-bold text-sm text-gray-800">Angkrek Unsap</p>
+                                    <p class="text-xs text-gray-500">Jl.Agkrek Situ No.19</p>
+                                </div>
+                                <div class="relative pl-6">
+                                    <div class="timeline-line"></div>
+                                    <div class="mb-4 relative">
+                                        <div class="w-2.5 h-2.5 bg-green-500 rounded-full absolute -left-[27px] top-1 z-10 outline outline-4 outline-white"></div>
+                                        <p class="text-xs text-gray-800">Jl.Agkrek Situ No.19</p>
+                                    </div>
+                                    <div class="mb-2 relative">
+                                        <div class="w-2.5 h-2.5 bg-white border-2 border-gray-300 rounded-full absolute -left-[27px] top-1 z-10"></div>
+                                        <p class="text-xs text-gray-800">Sumedang Utara</p>
+                                    </div>
+                                    <div class="flex items-center text-xs text-gray-600 mt-3 font-medium">
+                                        <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                                        1 Kg 30×30×30 cm
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="shrink-0 flex flex-col items-center md:items-end w-full md:w-auto mt-4 md:mt-0 pl-0 md:pl-4">
+                                <span class="bg-red-50 text-red-600 border border-red-200 px-3 py-1 rounded-full text-[10px] font-bold mb-4">Dibatalkan</span>
+                                <p class="font-black text-gray-900 text-lg mb-3">Rp 15.000</p>
+                                <button onclick="toggleDetail(this)" class="w-full md:w-auto border border-gray-300 hover:border-gray-400 text-gray-700 text-xs font-bold py-2 px-4 rounded-lg transition-colors bg-white">
+                                    Lihat Detail &gt;
+                                </button>
+                            </div>
+                            </div>
+                            <div class="detail-content hidden bg-gray-50 border border-gray-200 border-t-0 rounded-b-2xl p-5 -mt-6 pt-8 text-sm text-gray-700 shadow-inner relative z-0">
+                                <p class="font-bold mb-2 text-red-600">Alasan Pembatalan:</p>
+                                <p class="text-xs text-gray-600">Kurir tidak dapat menemukan lokasi penjemputan dan nomor telepon tidak aktif.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="flex justify-center items-center space-x-2 mt-8">
+                        <button class="w-8 h-8 flex items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        </button>
+                        <button class="w-8 h-8 flex items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 transition-colors text-sm font-bold border border-gray-200">1</button>
+                        <button class="w-8 h-8 flex items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 transition-colors text-sm font-bold border border-gray-200">2</button>
+                        <button class="w-8 h-8 flex items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 transition-colors text-sm font-bold border border-gray-200">3</button>
+                        <button class="w-8 h-8 flex items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 transition-colors text-sm font-bold border border-gray-200">4</button>
+                        <button class="w-8 h-8 flex items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </main>
+    <script>
+        // Interactive Tabs Logic & Filtering
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabsContainer = document.getElementById('riwayat-tabs');
+            const cardsContainer = document.getElementById('riwayat-cards');
+            
+            if (tabsContainer && cardsContainer) {
+                const tabs = tabsContainer.querySelectorAll('button');
+                const cards = cardsContainer.querySelectorAll('[data-category]');
+                
+                const activeClass = ['pb-3', 'border-b-2', 'border-green-brand', 'text-gray-900', 'font-bold', 'text-base', 'whitespace-nowrap'];
+                const inactiveClass = ['pb-3', 'border-b-2', 'border-transparent', 'text-gray-500', 'hover:text-gray-800', 'font-semibold', 'text-base', 'whitespace-nowrap', 'transition-colors'];
+
+                tabs.forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        tabs.forEach(t => {
+                            t.className = '';
+                            t.classList.add(...inactiveClass);
+                        });
+                        tab.className = '';
+                        tab.classList.add(...activeClass);
+                        
+                        // Filter
+                        const targetCategory = tab.getAttribute('data-target');
+                        cards.forEach(card => {
+                            // Find the container parent of this card to hide the detail section too
+                            const container = card.parentElement;
+                            if (targetCategory === 'semua' || card.getAttribute('data-category') === targetCategory) {
+                                container.style.display = 'block';
+                            } else {
+                                container.style.display = 'none';
+                            }
+                        });
+                    });
+                });
+            }
+
+            // Interactive Pagination Logic
+            const paginationContainer = document.querySelector('.flex.justify-center.items-center.space-x-2.mt-8');
+            if (paginationContainer) {
+                const pageButtons = Array.from(paginationContainer.querySelectorAll('button')).filter(btn => btn.textContent.trim().match(/^\d+$/));
+                
+                const activePageClass = ['w-8', 'h-8', 'flex', 'items-center', 'justify-center', 'rounded-full', 'bg-green-brand', 'text-white', 'text-sm', 'font-bold', 'border', 'border-green-brand'];
+                const inactivePageClass = ['w-8', 'h-8', 'flex', 'items-center', 'justify-center', 'rounded-full', 'text-gray-500', 'hover:bg-gray-100', 'transition-colors', 'text-sm', 'font-bold', 'border', 'border-gray-200'];
+
+                pageButtons.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        pageButtons.forEach(b => {
+                            b.className = '';
+                            b.classList.add(...inactivePageClass);
+                        });
+                        btn.className = '';
+                        btn.classList.add(...activePageClass);
+                    });
+                });
+
+                // Set first page as active initially
+                if(pageButtons.length > 0) {
+                    pageButtons[0].className = '';
+                    pageButtons[0].classList.add(...activePageClass);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

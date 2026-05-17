@@ -1,0 +1,85 @@
+# 🏗️ Struktur Proyek Laravel: TryCycle
+
+Berikut adalah gambaran bagaimana file HTML statis yang sudah kita buat akan diorganisir ke dalam ekosistem **Laravel** (*Model-View-Controller*).
+
+## 1. 📂 Struktur Folder Tampilan (Views / Front-End)
+Semua file `.html` kita akan berubah menjadi `.blade.php` dan disimpan di dalam folder `resources/views/`.
+
+```text
+resources/
+└── views/
+    ├── layouts/
+    │   └── app.blade.php        <-- (BARU) Template Utama (Berisi Sidebar & Header)
+    ├── pages/
+    │   ├── beranda.blade.php    <-- (Dari beranda.html)
+    │   ├── tc_drop.blade.php    <-- (Dari tc_drop.html)
+    │   ├── pengiriman.blade.php <-- (Dari pengiriman.html)
+    │   ├── rewards.blade.php    <-- (Dari rewards.html)
+    │   ├── riwayat.blade.php    <-- (Dari riwayat.html)
+    │   ├── chat.blade.php       <-- (Dari chat.html)
+    │   └── edukasi.blade.php    <-- (Halaman edukasi yang belum dibuat)
+    └── auth/
+        ├── login.blade.php      <-- (Dari login page)
+        └── register.blade.php   <-- (Dari register page)
+```
+> **💡 Konsep Blade Component:** Dengan Laravel, kode *Sidebar* di sebelah kiri dan *Header* di atas tidak perlu di- *copy-paste* di setiap halaman. Cukup ditaruh di `app.blade.php`, dan halaman lain tinggal memanggilnya dengan kode `@extends('layouts.app')`.
+
+---
+
+## 2. 📂 Struktur Kontrol & Logika (Controllers / Back-End)
+File-file ini akan menjadi otak penghubung antara *Database* dan *Views*. Disimpan di `app/Http/Controllers/`.
+
+```text
+app/
+└── Http/
+    └── Controllers/
+        ├── DashboardController.php   <-- Mengurus data Beranda (Poin, Aktivitas Terakhir)
+        ├── DropController.php        <-- Mengurus halaman Tc Drop & Pengiriman
+        ├── RewardController.php      <-- Mengurus halaman Tukar Poin (Rewards)
+        ├── RiwayatController.php     <-- Mengurus filter data Selesai/Proses/Batal
+        └── ChatController.php        <-- Mengurus data obrolan kurir/mitra
+```
+
+---
+
+## 3. 📂 Struktur Jalur Akses (Routes)
+Pengganti `<a href="beranda.html">`. Mengatur URL yang muncul di browser, disimpan di `routes/web.php`.
+
+```php
+// routes/web.php
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/beranda', [DashboardController::class, 'index'])->name('beranda');
+    
+    Route::get('/tc-drop', [DropController::class, 'index'])->name('tc_drop');
+    Route::get('/pengiriman', [DropController::class, 'form'])->name('pengiriman');
+    
+    Route::get('/rewards', [RewardController::class, 'index'])->name('rewards');
+    Route::get('/riwayat', [RiwayatController::class, 'index'])->name('riwayat');
+    Route::get('/chat', [ChatController::class, 'index'])->name('chat');
+});
+```
+
+---
+
+## 4. 📂 Struktur Database (Migrations)
+Ini adalah kerangka tabel yang akan terbentuk di MySQL, disimpan di `database/migrations/`.
+
+1. **`users`**: Tabel pengguna (Nama, Email, Total Poin, Password).
+2. **`transactions`**: Tabel riwayat pengiriman (TCD-xxx, Jenis Sampah, Berat, Status Selesai/Batal, Jumlah Poin).
+3. **`rewards`**: Tabel katalog diskon/pulsa.
+4. **`drop_points`**: Tabel lokasi Tc Box/Mitra (Nama Mitra, Jarak, Alamat).
+5. **`chats`**: Tabel pesan chat antara user dan kurir/admin.
+
+---
+
+## 5. 📂 Penempatan Gambar & Aset (Public)
+Folder `assets/images/` yang kita punya akan dipindahkan seutuhnya ke dalam folder `public/`.
+
+```text
+public/
+└── assets/
+    └── images/
+        ├── maskot TryCycle.png
+        └── logo-logo-lain.png
+```

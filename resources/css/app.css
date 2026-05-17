@@ -1,0 +1,151 @@
+@import 'tailwindcss';
+
+@layer base {
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f8fafc;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* =============================================
+       GLOBAL DARK MODE — html.dark selector
+       ============================================= */
+    html.dark {
+        color-scheme: dark;
+    }
+
+    html.dark body {
+        background-color: #0f172a;
+        color: #e2e8f0;
+    }
+
+    /* Whites → dark cards */
+    html.dark .bg-white {
+        background-color: #1e293b !important;
+    }
+    html.dark header.bg-white {
+        background-color: #1e293b !important;
+        border-bottom: 1px solid #334155;
+    }
+
+    /* Gray backgrounds */
+    html.dark .bg-gray-50 { background-color: #1e293b !important; }
+    html.dark .bg-gray-100 { background-color: #334155 !important; }
+    html.dark .bg-gray-200 { background-color: #475569 !important; }
+    html.dark .bg-gray-300 { background-color: #64748b !important; }
+
+    /* Borders */
+    html.dark .border-gray-50,
+    html.dark .border-gray-100,
+    html.dark .border-gray-200,
+    html.dark .border-gray-300 {
+        border-color: #334155 !important;
+    }
+    html.dark .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0,0,0,0.4) !important; }
+
+    /* Text colors */
+    html.dark .text-gray-900 { color: #f1f5f9 !important; }
+    html.dark .text-gray-800 { color: #e2e8f0 !important; }
+    html.dark .text-gray-700 { color: #cbd5e1 !important; }
+    html.dark .text-gray-600 { color: #94a3b8 !important; }
+    html.dark .text-gray-500 { color: #64748b !important; }
+    html.dark .text-gray-400 { color: #475569 !important; }
+
+    /* Green tones — keep sidebar as-is, adjust other elements */
+    html.dark .bg-green-50  { background-color: rgba(34,197,94,0.1) !important; }
+    html.dark .bg-green-100 { background-color: rgba(34,197,94,0.15) !important; }
+    html.dark .bg-blue-50   { background-color: rgba(59,130,246,0.1) !important; }
+
+    /* Search input */
+    html.dark input[type="text"]#global-search {
+        background-color: #334155 !important;
+        border-color: #475569 !important;
+        color: #e2e8f0 !important;
+    }
+    html.dark input[type="text"]#global-search::placeholder { color: #64748b; }
+
+    /* Tables */
+    html.dark table thead tr {
+        border-bottom-color: #334155 !important;
+    }
+    html.dark table thead th {
+        color: #94a3b8 !important;
+    }
+    html.dark table tbody tr {
+        border-bottom-color: #1e293b !important;
+    }
+    html.dark table tbody tr:hover {
+        background-color: #334155 !important;
+    }
+    html.dark table tbody td {
+        color: #e2e8f0 !important;
+    }
+
+    /* Badges */
+    html.dark .bg-green-100.text-green-700 {
+        background-color: rgba(34,197,94,0.15) !important;
+        color: #4ade80 !important;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    html.dark ::-webkit-scrollbar-thumb { background: #475569; }
+    html.dark ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+}
+
+@layer components {
+    .sidebar-bg { background-color: #114224; }
+    .sidebar-active { background-color: #1b532f; }
+    .text-green-brand { color: #2e864b; }
+    .bg-green-brand { background-color: #2e864b; }
+    .bg-green-brand-hover:hover { background-color: #23693a; }
+    .text-vertical { writing-mode: vertical-rl; transform: rotate(180deg); }
+    .ticket-edge { border-left: 2px dashed rgba(0,0,0,0.1); }
+
+    /* ============ Custom Toggle Switch ============ */
+    .toggle-switch {
+        position: relative;
+        width: 52px;
+        height: 28px;
+        flex-shrink: 0;
+    }
+    .toggle-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+        position: absolute;
+    }
+    .toggle-track {
+        position: absolute;
+        inset: 0;
+        background-color: #d1d5db;
+        border-radius: 9999px;
+        cursor: pointer;
+        transition: background-color 0.25s ease;
+    }
+    .toggle-track::after {
+        content: '';
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 22px;
+        height: 22px;
+        background: #ffffff;
+        border-radius: 50%;
+        transition: transform 0.25s ease;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .toggle-switch input:checked + .toggle-track {
+        background-color: #16a34a;
+    }
+    .toggle-switch input:checked + .toggle-track::after {
+        transform: translateX(24px);
+    }
+    .toggle-switch input:focus + .toggle-track {
+        outline: 2px solid #22c55e;
+        outline-offset: 2px;
+    }
+}

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TryCycle - Konfirmasi Pembayaran</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .sidebar-bg { background-color: #114224; }
+        .sidebar-active { background-color: #1b532f; }
+        .text-green-brand { color: #2e864b; }
+        .bg-green-brand { background-color: #2e864b; }
+        .bg-green-brand-hover:hover { background-color: #23693a; }
+        /* Hide scrollbar for clean look */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        /* Custom radio input styling for list items */
+        .payment-radio:checked + div {
+            border-color: #2e864b;
+            background-color: #f0fdf4;
+        }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden text-gray-800">
+
+    <!-- Sidebar -->
+    <aside class="sidebar-bg w-64 flex-shrink-0 hidden md:flex flex-col text-white transition-all duration-300 relative z-20">
+        <!-- Logo -->
+        <div class="h-20 flex items-center px-6">
+            <div class="flex items-center space-x-3">
+                <img src="../assets/images/maskot%20TryCycle.png" alt="Maskot TryCycle" class="w-8 h-8 object-contain">
+                <span class="text-xl font-bold tracking-wide">TryCycle</span>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 px-4 py-4 space-y-2 overflow-y-auto">
+            <a href="beranda.html" class="flex items-center px-4 py-3 rounded-xl text-sm font-medium text-gray-300 hover:bg-white/10 hover:text-white transition-colors">
+                <svg class="w-5 h-5 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                Home
+            </a>
+            <a href="tc_drop.html" class="flex items-center px-4 py-3 rounded-xl text-sm font-medium text-gray-300 hover:bg-white/10 hover:text-white transition-colors">
+                <svg class="w-5 h-5 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                Tc Drop
+            </a>
+            <a href="rewards.html" class="sidebar-active flex items-center px-4 py-3 rounded-xl text-sm font-medium transition-colors text-white">
+                <svg class="w-5 h-5 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path></svg>
+                Rewards
+            </a>
+            <a href="#" class="flex items-center px-4 py-3 rounded-xl text-sm font-medium text-gray-300 hover:bg-white/10 hover:text-white transition-colors">
+                <svg class="w-5 h-5 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Riwayat
+            </a>
+            <a href="#" class="flex items-center px-4 py-3 rounded-xl text-sm font-medium text-gray-300 hover:bg-white/10 hover:text-white transition-colors">
+                <svg class="w-5 h-5 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                Edukasi
+            </a>
+            <a href="#" class="flex items-center px-4 py-3 rounded-xl text-sm font-medium text-gray-300 hover:bg-white/10 hover:text-white transition-colors">
+                <svg class="w-5 h-5 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                chat
+            </a>
+        </nav>
+
+        <!-- Invite Banner -->
+        <div class="p-6">
+            <div class="bg-[#1b532f] rounded-2xl p-5 text-center relative overflow-hidden">
+                <h4 class="font-bold mb-2 text-sm text-white">Ajak teman dapatkan poin!</h4>
+                <p class="text-xs text-gray-300 mb-4 px-2">Undang temanmu untuk bergabung dan dapatkan poin tambahan.</p>
+                <button class="bg-green-brand bg-green-brand-hover w-full py-2.5 rounded-lg text-sm font-semibold transition-colors shadow-sm">
+                    Undang Teman
+                </button>
+                <div class="mt-4 flex justify-center">
+                    <img src="../assets/images/maskot%20TryCycle.png" alt="Maskot TryCycle" class="w-20 h-auto object-contain">
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col h-full relative z-10 w-full">
+        <!-- Header -->
+        <header class="h-20 bg-white shadow-sm flex items-center justify-between px-6 lg:px-10 z-20 sticky top-0">
+            <div class="flex items-center">
+                <button class="md:hidden mr-4 text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                <div class="hidden sm:flex items-center text-gray-600 font-medium">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path></svg>
+                    Rewards
+                </div>
+            </div>
+
+            <div class="flex-1 max-w-xl mx-4 lg:mx-12">
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </div>
+                    <input type="text" placeholder="Search..." class="w-full pl-11 pr-4 py-2.5 rounded-full border border-gray-200 bg-gray-50 focus:bg-white focus:border-green-400 focus:ring-2 focus:ring-green-100 outline-none transition-all text-sm">
+                </div>
+            </div>
+
+            <div class="flex items-center">
+                <div class="hidden sm:block text-right mr-3">
+                    <p class="text-sm font-bold text-gray-800">Aris Siganteng</p>
+                    <p class="text-xs text-gray-500">Pengumpul Idaman</p>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-gray-300 flex-shrink-0 border-2 border-white shadow-sm overflow-hidden">
+                    <div class="w-full h-full bg-gray-300"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Scrollable Dashboard Content -->
+        <main class="flex-1 overflow-y-auto p-6 lg:p-8 flex justify-center">
+            <div class="w-full max-w-3xl">
+                
+                <div class="mb-6">
+                    <h1 class="text-2xl font-bold text-gray-900 mb-1">Konfirmasi Pembayaran</h1>
+                    <p class="text-sm text-gray-500">Periksa detail pembayaran sebelum melanjutkan</p>
+                </div>
+
+                <!-- Payment Form Card -->
+                <form action="ringkasan_pembayaran.html" method="GET" class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 md:p-10">
+                    
+                    <!-- Reward Header Details -->
+                    <div class="flex items-center justify-center mb-10 text-center">
+                        <div class="flex flex-col items-center">
+                            <!-- Logo Placeholder -->
+                            <div class="w-16 h-16 rounded-2xl bg-red-50 flex items-center justify-center mb-4 border border-red-100 shadow-sm">
+                                <span class="text-red-600 font-black text-sm">LOGO</span>
+                            </div>
+                            <h2 class="font-bold text-lg text-gray-900 leading-tight">Trycycle Reward</h2>
+                            <p class="text-sm text-gray-600 mt-1 font-medium">Voucher KFC</p>
+                            <p class="text-sm text-gray-500">Paket Combo Ayam</p>
+                        </div>
+                    </div>
+
+                    <!-- Payment Methods List -->
+                    <div class="mb-8">
+                        <h3 class="font-bold text-gray-800 mb-4 text-sm">Metode Pembayaran</h3>
+                        
+                        <div class="space-y-3">
+                            <!-- TC Poin -->
+                            <label class="block relative cursor-pointer group">
+                                <input type="radio" name="payment_method" value="tc_poin" class="peer sr-only" checked>
+                                <div class="flex items-center p-4 border-2 border-green-500 bg-green-50 rounded-xl transition-all peer-checked:border-green-500 peer-checked:bg-green-50 hover:bg-gray-50 border-gray-200 bg-white">
+                                    <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600 mr-4 shrink-0">
+                                        <!-- Leaf Icon -->
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M12 3.166c.862 1.34 1.5 2.947 1.5 4.834a5 5 0 01-10 0c0-1.887.638-3.493 1.5-4.834.425-.664 1.405-.664 1.83 0A9.972 9.972 0 0010 6a9.972 9.972 0 003.17-2.834zM10 18a8 8 0 100-16 8 8 0 000 16z" clip-rule="evenodd"></path></svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-bold text-sm text-gray-900">TC Poin</h4>
+                                        <p class="text-xs text-gray-500 mt-0.5">Saldo: 100.000</p>
+                                    </div>
+                                    <!-- Custom Radio Dot -->
+                                    <div class="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center peer-checked:border-green-500 ml-4">
+                                        <div class="w-2.5 h-2.5 rounded-full bg-green-500 opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- LinkAja -->
+                            <label class="block relative cursor-pointer group">
+                                <input type="radio" name="payment_method" value="linkaja" class="peer sr-only">
+                                <div class="flex items-center p-4 border border-gray-200 bg-white rounded-xl transition-all peer-checked:border-green-500 peer-checked:bg-green-50 hover:bg-gray-50">
+                                    <div class="w-8 h-8 rounded-full bg-red-50 flex items-center justify-center text-red-600 mr-4 shrink-0 text-[10px] font-bold border border-red-100">
+                                        LOGO
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-bold text-sm text-gray-900">LinkAja</h4>
+                                        <p class="text-xs text-gray-500 mt-0.5">Saldo: Rp 20.000</p>
+                                    </div>
+                                    <div class="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center peer-checked:border-green-500 ml-4">
+                                        <div class="w-2.5 h-2.5 rounded-full bg-green-500 opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- Dana -->
+                            <label class="block relative cursor-pointer group">
+                                <input type="radio" name="payment_method" value="dana" class="peer sr-only">
+                                <div class="flex items-center p-4 border border-gray-200 bg-white rounded-xl transition-all peer-checked:border-green-500 peer-checked:bg-green-50 hover:bg-gray-50">
+                                    <div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 mr-4 shrink-0 text-[10px] font-bold border border-blue-100">
+                                        LOGO
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-bold text-sm text-gray-900">Dana</h4>
+                                        <p class="text-xs text-gray-500 mt-0.5">Saldo: Rp 10.000</p>
+                                    </div>
+                                    <div class="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center peer-checked:border-green-500 ml-4">
+                                        <div class="w-2.5 h-2.5 rounded-full bg-green-500 opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- OVO -->
+                            <label class="block relative cursor-pointer group">
+                                <input type="radio" name="payment_method" value="ovo" class="peer sr-only">
+                                <div class="flex items-center p-4 border border-gray-200 bg-white rounded-xl transition-all peer-checked:border-green-500 peer-checked:bg-green-50 hover:bg-gray-50">
+                                    <div class="w-8 h-8 rounded-full bg-purple-50 flex items-center justify-center text-purple-600 mr-4 shrink-0 text-[10px] font-bold border border-purple-100">
+                                        LOGO
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-bold text-sm text-gray-900">OVO</h4>
+                                        <p class="text-xs text-gray-500 mt-0.5">Saldo: Rp 20.000</p>
+                                    </div>
+                                    <div class="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center peer-checked:border-green-500 ml-4">
+                                        <div class="w-2.5 h-2.5 rounded-full bg-green-500 opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- Transfer Bank -->
+                            <label class="block relative cursor-pointer group">
+                                <input type="radio" name="payment_method" value="bank" class="peer sr-only">
+                                <div class="flex items-center p-4 border border-gray-200 bg-white rounded-xl transition-all peer-checked:border-green-500 peer-checked:bg-green-50 hover:bg-gray-50">
+                                    <div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 mr-4 shrink-0 border border-gray-200">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-bold text-sm text-gray-900">Transfer Bank</h4>
+                                        <p class="text-xs text-gray-500 mt-0.5">Semua Bank</p>
+                                    </div>
+                                    <div class="w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center peer-checked:border-green-500 ml-4">
+                                        <div class="w-2.5 h-2.5 rounded-full bg-green-500 opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Footer Action -->
+                    <div class="border-t border-gray-100 pt-6 mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <p class="text-sm font-bold text-gray-500 mb-1">Total Pembayaran</p>
+                            <p class="text-xl font-black text-gray-900">10.000 Point</p>
+                        </div>
+                        <button type="submit" class="bg-green-brand bg-green-brand-hover text-white px-8 py-3.5 rounded-xl font-bold shadow-md transition-colors whitespace-nowrap">
+                            Bayar dengan TC Poin
+                        </button>
+                    </div>
+
+                    <div class="text-center mt-6">
+                        <p class="text-[11px] text-gray-400 flex items-center justify-center">
+                            <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                            Transaksi dienkripsi dan aman
+                        </p>
+                    </div>
+
+                </form>
+
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
