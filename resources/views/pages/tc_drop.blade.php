@@ -15,7 +15,7 @@
     <div class="flex flex-col lg:flex-row gap-8">
         <div class="flex-1 space-y-8">
             {{-- Hero Card --}}
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 relative overflow-hidden flex flex-col md:flex-row items-center">
+            <div class="hoverable bg-white rounded-2xl shadow-sm border border-gray-100 p-8 relative overflow-hidden flex flex-col md:flex-row items-center">
                 <div class="flex-1 relative z-10">
                     <h2 class="text-3xl font-extrabold text-gray-900 mb-2 tracking-tight">Sampah yang kami terima</h2>
                     <h3 class="text-2xl font-bold text-green-brand mb-1">TC Drop</h3>
@@ -30,7 +30,7 @@
                         </li>
                         @endforeach
                     </ul>
-                    <button class="bg-green-brand bg-green-brand-hover text-white px-6 py-2.5 rounded-lg text-sm font-semibold transition-colors shadow-md">Panduan lengkap</button>
+                    <a href="{{ route('edukasi') }}" class="bg-green-brand bg-green-brand-hover text-white px-6 py-2.5 rounded-lg text-sm font-semibold transition-colors shadow-md inline-block">Panduan lengkap</a>
                 </div>
                 <div class="w-full md:w-1/2 mt-8 md:mt-0 relative flex justify-center z-10">
                     <svg width="240" height="240" viewBox="0 0 200 200" fill="none"><path d="M100 20 L160 120 L40 120 Z" stroke="#93c5fd" stroke-width="12" stroke-linejoin="round" fill="none"/><rect x="85" y="45" width="30" height="40" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/><rect x="55" y="90" width="35" height="25" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/><circle cx="130" cy="100" r="15" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/></svg>
@@ -71,7 +71,7 @@
         {{-- Right Section: TC Box List --}}
         <div class="lg:w-80 flex-shrink-0">
             <h3 class="text-xl font-bold text-gray-800 mb-4">TC Box di area Anda!</h3>
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-2 overflow-hidden">
+            <div class="hoverable bg-white rounded-2xl shadow-sm border border-gray-100 p-2 overflow-hidden">
                 @php
                 $boxes = [
                     ['name' => 'Tc Box - Bank Sampah Unit Arga Jaya', 'loc' => 'Rancakalong, Sumedang', 'open' => false],

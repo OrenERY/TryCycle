@@ -167,10 +167,13 @@
     <!-- Foreground content -->
     <div class="splash-content">
 
-        <!-- LEFT: Logo + Brand -->
+        <!-- LEFT: Logo + Brand — klik logo langsung ke beranda -->
         <div class="splash-left">
-            <img src="{{ asset('assets/images/Logo TryCycle.png') }}" alt="Logo TryCycle">
-            <span class="splash-brand">Try<span style="color:#22c55e">Cycle</span></span>
+            <!-- DEV NOTE: logo + brand name bisa diklik → langsung ke /beranda -->
+            <a href="{{ route('beranda') }}" title="Langsung ke Beranda" style="display:flex;flex-direction:column;align-items:center;text-decoration:none;transition:opacity 0.2s" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                <img src="{{ asset('assets/images/Logo TryCycle.png') }}" alt="Logo TryCycle">
+                <span class="splash-brand">Try<span style="color:#22c55e">Cycle</span></span>
+            </a>
         </div>
 
         <!-- VERTICAL DIVIDER -->

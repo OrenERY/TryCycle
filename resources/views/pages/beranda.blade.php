@@ -5,6 +5,12 @@
 @endsection
 @section('page-title-header', 'Home')
 
+{{-- HALAMAN BERANDA
+     Semua data user (nama, poin, saldo) masih hardcoded.
+     Ganti dengan Auth::user()->name, Auth::user()->poin, dst. saat backend siap.
+     Komponen kiri: Total Poin, TC Drop, Drop Tempat, Progress target
+     Komponen kanan: Aktifitas Terakhir (tabel expandable)
+     Sidebar kanan: Notifikasi + peta mini --}}
 @section('content')
 <div class="max-w-7xl mx-auto space-y-8">
     <div>
@@ -16,7 +22,7 @@
         <div class="lg:col-span-2 space-y-6 lg:space-y-8">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {{-- Total Poin Card --}}
-                <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 relative overflow-hidden flex flex-col justify-between">
+                <div class="hoverable bg-white rounded-2xl p-6 shadow-sm border border-gray-100 relative overflow-hidden flex flex-col justify-between">
                     <div class="relative z-10">
                         <div class="flex justify-between items-start mb-2">
                             <p class="text-sm text-gray-500 font-medium">Total Poin :</p>
@@ -36,7 +42,7 @@
                 </div>
 
                 {{-- Tc Drop Card --}}
-                <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 relative overflow-hidden flex flex-col justify-between">
+                <div class="hoverable bg-white rounded-2xl p-6 shadow-sm border border-gray-100 relative overflow-hidden flex flex-col justify-between">
                     <div class="absolute inset-0 right-0 w-full h-full opacity-20 pointer-events-none">
                         <svg width="100%" height="100%"><path d="M150 20 L200 80 L280 40 L350 100 L300 180 L220 130 L180 190 L100 150 Z" stroke="#94a3b8" stroke-width="2" fill="none"/></svg>
                     </div>
@@ -59,7 +65,7 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
-                <div class="md:col-span-2 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col">
+                <div class="md:col-span-2 hoverable bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col">
                     <div class="bg-green-50 p-5 relative overflow-hidden flex-1">
                         <div class="relative z-10 flex items-start space-x-3">
                             <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-green-600 shadow-sm flex-shrink-0">
@@ -82,7 +88,7 @@
                     </div>
                 </div>
 
-                <div class="md:col-span-3 bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <div class="md:col-span-3 hoverable bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
                     <div class="flex justify-between items-center mb-6">
                         <h3 class="text-lg font-bold text-gray-800">Drop Tempat</h3>
                         <div class="flex items-center text-sm font-bold text-gray-800">22 <svg class="w-4 h-4 ml-1 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></div>
@@ -98,7 +104,7 @@
                             <div class="w-10 h-10 bg-green-50 rounded-full flex items-center justify-center text-green-600 mr-3">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
                             </div>
-                            <div><p class="text-xs text-gray-500">Besi</p><p class="font-bold text-gray-900 text-lg">25 <span class="text-xs text-green-600">kg</span></p></div>
+                            <div><p class="text-xs text-gray-500">Kardus</p><p class="font-bold text-gray-900 text-lg">25 <span class="text-xs text-green-600">kg</span></p></div>
                         </div>
                     </div>
                     <div class="flex items-center space-x-4">
@@ -114,8 +120,25 @@
             </div>
 
             {{-- Aktifitas Terakhir --}}
-            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 overflow-x-auto">
+            <div class="hoverable bg-white rounded-2xl p-6 shadow-sm border border-gray-100 overflow-x-auto">
                 <h3 class="text-lg font-bold text-gray-800 mb-6">Aktifitas Terakhir</h3>
+            {{-- ===== DATA AKTIFITAS (MOCK) =====
+                 5 baris pertama (index 0-4) tampil default.
+                 Baris index >= 5 punya class 'activity-extra hidden' — tampil via toggleExtraRows().
+                 Setiap baris punya <tr class="hidden"> sebagai expand row detail.
+                 Backend: ganti dengan Auth::user()->shipments()->latest()->take(8)->get() --}}
+                @php
+                $activities = [
+                    ['no'=>1,'act'=>'Drop Sampah','loc'=>'Griya Sumedang','berat'=>'5kg','poin'=>'50 Poin','tgl'=>'13 Juli 2025, 09:30','status'=>'Selesai','statusClass'=>'bg-green-100 text-green-700','detail'=>'Plastik & Kardus — Kurir: Bpk. Jajang'],
+                    ['no'=>2,'act'=>'PickUp Sampah','loc'=>'Plaza Asia Sumedang','berat'=>'7kg','poin'=>'70 Poin','tgl'=>'02 April 2026, 10:45','status'=>'Selesai','statusClass'=>'bg-green-100 text-green-700','detail'=>'Botol Plastik — Kurir: Asep M'],
+                    ['no'=>3,'act'=>'Drop Sampah','loc'=>'Paris Van Java Bandung','berat'=>'10kg','poin'=>'100 Poin','tgl'=>'21 Mei 2026, 13:21','status'=>'Diproses','statusClass'=>'bg-yellow-50 text-yellow-700','detail'=>'Besi & Logam — Kurir sedang menuju lokasi'],
+                    ['no'=>4,'act'=>'PickUp Sampah','loc'=>'BTC Bandung','berat'=>'3kg','poin'=>'30 Poin','tgl'=>'25 Mei 2026, 08:00','status'=>'Diproses','statusClass'=>'bg-yellow-50 text-yellow-700','detail'=>'Kertas — Menunggu konfirmasi kurir'],
+                    ['no'=>5,'act'=>'Drop Sampah','loc'=>'Alun-Alun Sumedang','berat'=>'2kg','poin'=>'—','tgl'=>'28 Mei 2026, 15:10','status'=>'Dibatalkan','statusClass'=>'bg-red-50 text-red-600','detail'=>'Kurir tidak tersedia di area tersebut'],
+                    ['no'=>6,'act'=>'PickUp Sampah','loc'=>'Kampus UNSAP','berat'=>'8kg','poin'=>'80 Poin','tgl'=>'30 Mei 2026, 11:00','status'=>'Selesai','statusClass'=>'bg-green-100 text-green-700','detail'=>'Plastik Campuran — Kurir: Yanto S'],
+                    ['no'=>7,'act'=>'Drop Sampah','loc'=>'Taman Kota Sumedang','berat'=>'4kg','poin'=>'—','tgl'=>'01 Juni 2026, 09:15','status'=>'Dibatalkan','statusClass'=>'bg-red-50 text-red-600','detail'=>'Jenis sampah tidak sesuai ketentuan'],
+                    ['no'=>8,'act'=>'PickUp Sampah','loc'=>'RS Sumedang','berat'=>'6kg','poin'=>'60 Poin','tgl'=>'05 Juni 2026, 14:30','status'=>'Diproses','statusClass'=>'bg-yellow-50 text-yellow-700','detail'=>'Kardus & Kertas — Estimasi pickup besok'],
+                ];
+                @endphp
                 <table class="w-full text-sm text-left">
                     <thead class="text-xs text-gray-500 uppercase border-b border-gray-100">
                         <tr>
@@ -126,47 +149,59 @@
                             <th class="px-4 py-3 font-semibold">Poin</th>
                             <th class="px-4 py-3 font-semibold">Tanggal</th>
                             <th class="px-4 py-3 font-semibold">Status</th>
+                            <th class="px-4 py-3 font-semibold"></th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr class="border-b border-gray-50 hover:bg-gray-50/50 transition-colors">
-                            <td class="px-4 py-4 font-medium text-gray-900">1</td>
-                            <td class="px-4 py-4 font-medium text-gray-900">Drop Sampah</td>
-                            <td class="px-4 py-4 font-medium text-gray-900">Griya Sumedang</td>
-                            <td class="px-4 py-4 font-medium text-gray-900">5kg</td>
-                            <td class="px-4 py-4 font-medium text-gray-900">50 Poin</td>
-                            <td class="px-4 py-4 font-medium text-gray-900">13 Juli 2025, 09:30</td>
-                            <td class="px-4 py-4"><span class="bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-md">Selesai</span></td>
+                        @foreach($activities as $i => $a)
+                        <tr class="border-b border-gray-50 hover:bg-gray-50/50 transition-colors {{ $i >= 5 ? 'activity-extra hidden' : '' }}">
+                            <td class="px-4 py-4 font-medium text-gray-900">{{ $a['no'] }}</td>
+                            <td class="px-4 py-4 font-medium text-gray-900">{{ $a['act'] }}</td>
+                            <td class="px-4 py-4 font-medium text-gray-900">{{ $a['loc'] }}</td>
+                            <td class="px-4 py-4 font-medium text-gray-900">{{ $a['berat'] }}</td>
+                            <td class="px-4 py-4 font-medium text-gray-900">{{ $a['poin'] }}</td>
+                            <td class="px-4 py-4 font-medium text-gray-900">{{ $a['tgl'] }}</td>
+                            <td class="px-4 py-4"><span class="{{ $a['statusClass'] }} text-xs font-bold px-3 py-1 rounded-md">{{ $a['status'] }}</span></td>
+                            <td class="px-4 py-4">
+                                <button onclick="this.closest('tr').nextElementSibling.classList.toggle('hidden')" class="text-gray-400 hover:text-green-600 transition-colors" title="Detail">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                                </button>
+                            </td>
                         </tr>
-                        <tr class="border-b border-gray-50 hover:bg-gray-50/50 transition-colors">
-                            <td class="px-4 py-4 font-medium text-gray-900">2</td>
-                            <td class="px-4 py-4 font-medium text-gray-900">PickUp Sampah</td>
-                            <td class="px-4 py-4 font-medium text-gray-900">Plaza Asia Sumedang</td>
-                            <td class="px-4 py-4 font-medium text-gray-900">7kg</td>
-                            <td class="px-4 py-4 font-medium text-gray-900">70 Poin</td>
-                            <td class="px-4 py-4 font-medium text-gray-900">02 April 2026, 10:45</td>
-                            <td class="px-4 py-4"><span class="bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-md">Selesai</span></td>
+                        <tr class="hidden {{ $i >= 5 ? 'activity-extra' : '' }}">
+                            <td colspan="8" class="px-4 py-3 bg-gray-50 text-xs text-gray-600 border-b border-gray-100">
+                                <span class="font-semibold text-gray-700">Detail:</span> {{ $a['detail'] }}
+                            </td>
                         </tr>
-                        <tr class="hover:bg-gray-50/50 transition-colors">
-                            <td class="px-4 py-4 font-medium text-gray-900">3</td>
-                            <td class="px-4 py-4 font-medium text-gray-900">Drop Sampah</td>
-                            <td class="px-4 py-4 font-medium text-gray-900">Paris Van Java Bandung</td>
-                            <td class="px-4 py-4 font-medium text-gray-900">10kg</td>
-                            <td class="px-4 py-4 font-medium text-gray-900">100 Poin</td>
-                            <td class="px-4 py-4 font-medium text-gray-900">21 Mei 2026, 13:21</td>
-                            <td class="px-4 py-4"><span class="bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-md">Selesai</span></td>
-                        </tr>
+                        @endforeach
                     </tbody>
                 </table>
-                <div class="mt-4 text-center">
-                    <a href="{{ route('riwayat') }}" class="text-green-brand text-sm font-semibold hover:underline inline-flex items-center">Lihat Semua Aktivitas <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
+                <div class="mt-4 flex items-center justify-between">
+                    <button id="toggle-activity" onclick="toggleExtraRows()" class="text-green-brand text-sm font-semibold hover:underline inline-flex items-center">
+                        Lihat Lebih Banyak <svg id="toggle-activity-icon" class="w-4 h-4 ml-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <a href="{{ route('riwayat') }}" class="text-green-brand text-sm font-semibold hover:underline inline-flex items-center">Lihat Semua <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></a>
                 </div>
             </div>
+
+            @push('scripts')
+            <script>
+            function toggleExtraRows() {
+                const extras = document.querySelectorAll('.activity-extra');
+                const btn = document.getElementById('toggle-activity');
+                const icon = document.getElementById('toggle-activity-icon');
+                const isHidden = extras[0]?.classList.contains('hidden');
+                extras.forEach(el => el.classList.toggle('hidden'));
+                btn.firstChild.textContent = isHidden ? 'Tampilkan Sedikit ' : 'Lihat Lebih Banyak ';
+                icon.style.transform = isHidden ? 'rotate(180deg)' : '';
+            }
+            </script>
+            @endpush
         </div>
 
         {{-- Right Column --}}
         <div class="lg:col-span-1">
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden sticky top-6">
+            <div class="hoverable bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden sticky top-6">
                 <div class="p-5 flex justify-between items-center border-b border-gray-50">
                     <h3 class="font-bold text-gray-800">Notifikasi</h3>
                     <button class="text-gray-400 hover:text-gray-600">

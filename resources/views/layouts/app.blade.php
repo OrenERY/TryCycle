@@ -8,6 +8,100 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
+    <style>
+        /* ===== Cursor Follower ===== */
+        .cursor-blob {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: multiply;
+            opacity: 0;                          /* hidden by default */
+            transition: opacity 0.4s ease;
+        }
+        /* Show blobs whenever mouse is anywhere on the page */
+        body:hover .cursor-blob {
+            opacity: 1;
+        }
+        .cursor-blob-main {
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(17,66,36,0.15) 0%, rgba(46,134,75,0.08) 50%, transparent 70%);
+            transform: translate(-50%, -50%);
+            will-change: left, top;
+        }
+        .cursor-blob-small {
+            width: 56px;
+            height: 56px;
+            background: radial-gradient(circle, rgba(46,134,75,0.40) 0%, rgba(17,66,36,0.18) 60%, transparent 80%);
+            transform: translate(-50%, -50%);
+            will-change: left, top;
+        }
+        /* Dark mode blobs */
+        html.dark .cursor-blob { mix-blend-mode: screen; }
+        html.dark .cursor-blob-main {
+            background: radial-gradient(circle, rgba(74,222,128,0.12) 0%, rgba(34,197,94,0.06) 50%, transparent 70%);
+        }
+        html.dark .cursor-blob-small {
+            background: radial-gradient(circle, rgba(74,222,128,0.35) 0%, rgba(34,197,94,0.14) 60%, transparent 80%);
+        }
+        /* Hide on touch devices */
+        @media (pointer: coarse) {
+            .cursor-blob { display: none !important; }
+        }
+        /* Copy link toast */
+        #invite-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: #114224;
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            z-index: 99999;
+            transition: transform 0.35s cubic-bezier(.34,1.56,.64,1), opacity 0.3s ease;
+            opacity: 0;
+            white-space: nowrap;
+        }
+        #invite-toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+        /* ===== Invite Modal ===== */
+        #invite-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            z-index: 10000;
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 0 0 32px;
+        }
+        #invite-modal-overlay.open {
+            display: flex;
+        }
+        #invite-modal {
+            background: #fff;
+            border-radius: 24px 24px 16px 16px;
+            width: 100%;
+            max-width: 420px;
+            padding: 28px 24px 24px;
+            box-shadow: 0 -8px 40px rgba(0,0,0,0.18);
+            transform: translateY(100%);
+            transition: transform 0.35s cubic-bezier(.34,1.56,.64,1);
+        }
+        #invite-modal-overlay.open #invite-modal {
+            transform: translateY(0);
+        }
+        html.dark #invite-modal {
+            background: #1e293b;
+        }
+    </style>
     <script>
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         const stored = localStorage.getItem('dark-mode');
@@ -21,12 +115,12 @@
 
     <!-- Sidebar -->
     <aside class="sidebar-bg w-64 flex-shrink-0 hidden md:flex flex-col text-white transition-all duration-300 relative z-20">
-        <!-- Logo -->
+        <!-- Logo → link ke beranda -->
         <div class="h-20 flex items-center px-6">
-            <div class="flex items-center space-x-3">
+            <a href="{{ route('beranda') }}" class="flex items-center space-x-3 hover:opacity-80 transition-opacity">
                 <img src="{{ asset('assets/images/Logo TryCycle.png') }}" alt="Logo TryCycle" class="h-10 w-auto object-contain">
                 <span class="text-xl font-bold tracking-wide">TryCycle</span>
-            </div>
+            </a>
         </div>
 
         <!-- Navigation -->
@@ -66,8 +160,9 @@
             <div class="bg-[#1b532f] rounded-2xl p-5 text-center relative overflow-hidden">
                 <h4 class="font-bold mb-2 text-sm text-white">Ajak teman dapatkan poin!</h4>
                 <p class="text-xs text-gray-300 mb-4 px-2">Undang temanmu untuk bergabung dan dapatkan poin tambahan.</p>
-                <button class="bg-green-brand bg-green-brand-hover w-full py-2.5 rounded-lg text-sm font-semibold transition-colors shadow-sm">
-                    Undang Teman
+                <button onclick="openInviteModal()"
+                    class="bg-green-brand bg-green-brand-hover w-full py-2.5 rounded-lg text-sm font-semibold text-white transition-colors shadow-sm">
+                    🎁 Undang Teman
                 </button>
                 <div class="mt-4 flex justify-center">
                     <img src="{{ asset('assets/images/undang teman.png') }}" alt="Undang Teman" class="w-full h-auto object-contain rounded-xl">
@@ -103,7 +198,7 @@
                 <a href="{{ route('settings') }}" class="text-gray-400 hover:text-green-600 transition-colors" title="Pengaturan">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                 </a>
-                <div class="flex items-center">
+                <a href="{{ route('profil') }}" class="flex items-center hover:opacity-80 transition-opacity" title="Profil Saya">
                     <div class="hidden sm:block text-right mr-3">
                         <p class="text-sm font-bold text-gray-800">Aris Siganteng</p>
                         <p class="text-xs text-gray-500">Pengumpul Idaman</p>
@@ -111,7 +206,7 @@
                     <div class="w-10 h-10 rounded-full bg-gray-300 flex-shrink-0 border-2 border-white shadow-sm overflow-hidden">
                         <div class="w-full h-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center text-white font-bold text-sm">A</div>
                     </div>
-                </div>
+                </a>
             </div>
         </header>
 
@@ -147,5 +242,113 @@
         });
     </script>
     @stack('scripts')
+
+    {{-- ===== Cursor Follower Blobs ===== --}}
+    <div class="cursor-blob cursor-blob-main" id="cursorBlobMain"></div>
+    <div class="cursor-blob cursor-blob-small" id="cursorBlobSmall"></div>
+    <div id="invite-toast">✅ Link berhasil disalin!</div>
+    <script>
+        // ── Cursor follower ──────────────────────────────────────────────
+        (function () {
+            const main  = document.getElementById('cursorBlobMain');
+            const small = document.getElementById('cursorBlobSmall');
+            let mouseX = window.innerWidth  / 2, mouseY = window.innerHeight / 2;
+            let mainX  = mouseX, mainY  = mouseY;
+            let smallX = mouseX, smallY = mouseY;
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
+
+            function animate() {
+                mainX  += (mouseX - mainX)  * 0.06;
+                mainY  += (mouseY - mainY)  * 0.06;
+                smallX += (mouseX - smallX) * 0.20;
+                smallY += (mouseY - smallY) * 0.20;
+                main.style.left  = mainX  + 'px';
+                main.style.top   = mainY  + 'px';
+                small.style.left = smallX + 'px';
+                small.style.top  = smallY + 'px';
+                requestAnimationFrame(animate);
+            }
+            animate();
+        })();
+
+        // ── Copy invite link ─────────────────────────────────────────────
+        function openInviteModal() {
+            document.getElementById('invite-modal-overlay').classList.add('open');
+        }
+        function closeInviteModal() {
+            document.getElementById('invite-modal-overlay').classList.remove('open');
+        }
+        async function copyInviteLink() {
+            const link  = document.getElementById('modal-invite-link').textContent.trim();
+            const btn   = document.getElementById('modal-copy-btn');
+            const toast = document.getElementById('invite-toast');
+            try {
+                await navigator.clipboard.writeText(link);
+            } catch (_) {
+                const ta = document.createElement('textarea');
+                ta.value = link;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+            }
+            btn.textContent = '✓ Tersalin!';
+            btn.style.background = '#16a34a';
+            setTimeout(() => { btn.textContent = 'Salin Link'; btn.style.background = ''; }, 2000);
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+    </script>
+    {{-- ===== Invite Modal ===== --}}
+    <div id="invite-modal-overlay" onclick="if(event.target===this)closeInviteModal()">
+        <div id="invite-modal">
+            {{-- Handle bar --}}
+            <div class="w-10 h-1 bg-gray-200 rounded-full mx-auto mb-5"></div>
+
+            {{-- Header --}}
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h3 class="text-lg font-extrabold text-gray-900">🎁 Undang Teman</h3>
+                    <p class="text-xs text-gray-500 mt-0.5">Dapatkan poin ekstra untuk setiap teman yang bergabung!</p>
+                </div>
+                <button onclick="closeInviteModal()" class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 transition-colors text-gray-500 font-bold text-sm">✕</button>
+            </div>
+
+            {{-- Poin bonus badge --}}
+            <div class="flex items-center space-x-3 bg-green-50 border border-green-200 rounded-xl p-3 mb-4">
+                <span class="text-2xl">⭐</span>
+                <div>
+                    <p class="text-sm font-bold text-green-800">+150 poin per referral</p>
+                    <p class="text-xs text-green-600">Kamu & temanmu masing-masing dapat bonus poin!</p>
+                </div>
+            </div>
+
+            {{-- Link referral --}}
+            <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Link Referralmu</p>
+            <div class="flex items-center border border-gray-200 rounded-xl overflow-hidden mb-3 bg-gray-50">
+                <span id="modal-invite-link" class="flex-1 text-sm text-gray-700 px-4 py-3 truncate font-mono">
+                    {{ url('/') }}/daftar?ref=ARIS123
+                </span>
+                <button id="modal-copy-btn"
+                    onclick="copyInviteLink()"
+                    class="flex-shrink-0 bg-green-brand text-white px-4 py-3 text-sm font-bold hover:bg-[#23693a] transition-colors">
+                    Salin Link
+                </button>
+            </div>
+
+            {{-- Share WhatsApp --}}
+            <a href="https://wa.me/?text={{ urlencode('Hei! Gabung bareng aku di TryCycle dan dapatkan bonus poin! Daftar di sini: ' . url('/') . '/daftar?ref=ARIS123') }}"
+               target="_blank"
+               class="flex items-center justify-center space-x-2 w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-sm font-semibold transition-colors">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                <span>Share via WhatsApp</span>
+            </a>
+        </div>
+    </div>
+
 </body>
 </html>

@@ -5,9 +5,7 @@
 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
 @endsection
 
-@push('styles')
-<style>.text-vertical{writing-mode:vertical-rl;transform:rotate(180deg)}.ticket-edge{border-left:2px dashed rgba(0,0,0,0.1)}</style>
-@endpush
+{{-- text-vertical and ticket-edge are defined in app.css --}}
 
 @section('content')
 <div class="max-w-7xl mx-auto space-y-6">
@@ -18,7 +16,7 @@
             <p class="text-green-300 text-sm font-semibold mb-1">Total Poin Kamu</p>
             <h1 class="text-4xl font-black tracking-tight mb-1">100.000 <span class="text-green-300">Poin</span></h1>
             <p class="text-green-200 text-sm">Tukarkan poin dengan hadiah menarik!</p>
-            <button class="mt-4 bg-white text-green-800 font-bold px-6 py-2.5 rounded-xl text-sm hover:bg-green-50 transition-colors">
+            <button onclick="document.getElementById('reward-section').scrollIntoView({behavior:'smooth',block:'start'})" class="mt-4 bg-white text-green-800 font-bold px-6 py-2.5 rounded-xl text-sm hover:bg-green-50 transition-colors">
                 Tukar Poin Sekarang
             </button>
         </div>
@@ -30,7 +28,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
         {{-- Statistik Saya --}}
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+        <div class="hoverable bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
             <h2 class="text-lg font-bold text-gray-800 mb-5">Statistik Saya</h2>
             <div class="grid grid-cols-4 gap-3">
                 @php
@@ -52,7 +50,7 @@
         </div>
 
         {{-- Pencapaian (Badges) --}}
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+        <div class="hoverable bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
             <div class="flex justify-between items-center mb-5">
                 <h2 class="text-lg font-bold text-gray-800">Pencapaian (Badges)</h2>
                 <a href="{{ route('profil') }}" class="text-sm font-semibold text-green-brand hover:underline">Lihat Semua</a>
@@ -80,7 +78,7 @@
     </div>
 
     {{-- ===== Daftar Reward / Tukar Poin ===== --}}
-    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+    <div id="reward-section" class="hoverable bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
         <div class="flex justify-between items-center mb-5">
             <h2 class="text-lg font-bold text-gray-800">Tukar Poinmu</h2>
         </div>
@@ -94,16 +92,15 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="reward-cards">
             @php
             $rewards = [
-                ['cat'=>'saldo','color'=>'orange','label'=>'SALDO','title'=>'Rp. 50.000','brand'=>'Shopee','poin'=>'50.000 Poin'],
-                ['cat'=>'voucher','color'=>'red','label'=>'VOUCHER','title'=>'Paket Combo Ayam','brand'=>'KFC','poin'=>'10.000 Poin'],
-                ['cat'=>'diskon','color'=>'blue','label'=>'DISKON','title'=>'30% OFF','brand'=>'Gramedia','poin'=>'5.000 Poin'],
-                ['cat'=>'pulsa','color'=>'pink','label'=>'PULSA','title'=>'Rp. 20.000','brand'=>'Telkomsel','poin'=>'15.000 Poin'],
+                ['cat'=>'saldo','barClass'=>'bg-orange-400','badgeBg'=>'bg-orange-50','badgeBorder'=>'border-orange-100','label'=>'SALDO','title'=>'Rp. 50.000','brand'=>'Shopee','poin'=>'50.000 Poin','logo'=>'Shopee_logo.png'],
+                ['cat'=>'voucher','barClass'=>'bg-red-500','badgeBg'=>'bg-red-50','badgeBorder'=>'border-red-100','label'=>'VOUCHER','title'=>'Paket Combo Ayam','brand'=>'KFC','poin'=>'10.000 Poin','logo'=>'KFC_logo.png'],
+                ['cat'=>'diskon','barClass'=>'bg-blue-400','badgeBg'=>'bg-blue-50','badgeBorder'=>'border-blue-100','label'=>'DISKON','title'=>'30% OFF','brand'=>'Gramedia','poin'=>'5.000 Poin','logo'=>'Gramedia_logo.png'],
+                ['cat'=>'pulsa','barClass'=>'bg-pink-500','badgeBg'=>'bg-pink-50','badgeBorder'=>'border-pink-100','label'=>'PULSA','title'=>'Rp. 20.000','brand'=>'Telkomsel','poin'=>'15.000 Poin','logo'=>'Telkomsel_logo.png'],
             ];
-            $colorMap = ['orange'=>'400','red'=>'500','blue'=>'400','pink'=>'500'];
             @endphp
             @foreach($rewards as $r)
             <div data-category="{{ $r['cat'] }}" class="bg-white rounded-2xl border border-gray-100 flex overflow-hidden hover:shadow-md transition-shadow">
-                <div class="w-14 bg-{{ $r['color'] }}-{{ $colorMap[$r['color']] }} text-white flex items-center justify-center shrink-0">
+                <div class="w-14 {{ $r['barClass'] }} text-white flex items-center justify-center shrink-0">
                     <span class="text-vertical font-bold tracking-widest text-xs py-4">{{ $r['label'] }}</span>
                 </div>
                 <div class="flex-1 p-4 ticket-edge">
@@ -113,8 +110,8 @@
                             <p class="font-semibold text-gray-600 text-sm">{{ $r['brand'] }}</p>
                             <p class="text-sm font-bold text-green-600 mt-1">{{ $r['poin'] }}</p>
                         </div>
-                        <div class="w-10 h-10 rounded-full bg-{{ $r['color'] }}-50 border border-{{ $r['color'] }}-100 flex items-center justify-center shrink-0 text-lg">
-                            {{ ['saldo'=>'💰','voucher'=>'🍗','diskon'=>'📚','pulsa'=>'📱'][$r['cat']] }}
+                        <div class="w-10 h-10 rounded-full {{ $r['badgeBg'] }} {{ $r['badgeBorder'] }} border flex items-center justify-center shrink-0 overflow-hidden">
+                            <img src="{{ asset('assets/images/' . $r['logo']) }}" alt="{{ $r['brand'] }}" class="w-7 h-7 object-contain">
                         </div>
                     </div>
                     <div class="flex items-center justify-between">
@@ -129,7 +126,7 @@
 
     {{-- ===== Pengaturan + Hubungkan ===== --}}
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+        <div class="hoverable bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
             <h2 class="text-base font-bold text-gray-800 mb-3">Pengaturan akun</h2>
             <div class="flex flex-wrap gap-2">
                 @foreach(['Informasi Pribadi', 'Notifikasi', 'Privasi & Keamanan', 'Bantuan'] as $tab)
@@ -140,7 +137,7 @@
                 @endforeach
             </div>
         </div>
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+        <div class="hoverable bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
             <h2 class="text-base font-bold text-gray-800 mb-1">Hubungkan akun</h2>
             <p class="text-xs text-gray-500 mb-3">Hubungkan akun media sosial untuk pengalaman lebih baik.</p>
             <div class="flex space-x-3">

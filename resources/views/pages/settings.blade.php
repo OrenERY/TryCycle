@@ -7,7 +7,7 @@
 
 @section('content')
 <div class="max-w-4xl mx-auto space-y-6">
-    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 lg:p-8" style="transition: background 0.3s, border-color 0.3s;">
+    <div class="hoverable bg-white rounded-2xl shadow-sm border border-gray-100 p-6 lg:p-8" style="transition: background 0.3s, border-color 0.3s;">
         <!-- Header -->
         <div class="flex justify-between items-center mb-6">
             <h2 class="text-xl font-bold text-gray-800">Pengaturan Akun & Aplikasi</h2>

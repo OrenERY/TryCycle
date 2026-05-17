@@ -12,7 +12,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
 
         {{-- Hero --}}
-        <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col justify-between overflow-hidden relative min-h-[200px]">
+        <div class="lg:col-span-2 hoverable bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col justify-between overflow-hidden relative min-h-[200px]">
             <div class="relative z-10">
                 <h1 class="text-3xl font-extrabold text-gray-900 mb-2">Edukasi</h1>
                 <p class="text-sm text-gray-500 leading-relaxed max-w-[180px]">Belajar, berbagi, dan tumbuh bersama untuk lingkungan yang lebih baik.</p>
@@ -31,7 +31,7 @@
         </div>
 
         {{-- Kategori Materi --}}
-        <div class="lg:col-span-3 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+        <div class="lg:col-span-3 hoverable bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
             <div class="flex justify-between items-center mb-5">
                 <h2 class="text-lg font-bold text-gray-800">Kategori Materi</h2>
                 <a href="#" class="text-sm font-semibold text-green-brand hover:underline">Lihat Semua</a>
@@ -63,7 +63,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
 
         {{-- Materi Terpopuler --}}
-        <div class="lg:col-span-3 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+        <div class="lg:col-span-3 hoverable bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
             <div class="flex justify-between items-center mb-5">
                 <h2 class="text-lg font-bold text-gray-800">Materi Terpopuler</h2>
             </div>
@@ -97,7 +97,7 @@
         </div>
 
         {{-- Lanjutkan Belajar --}}
-        <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+        <div class="lg:col-span-2 hoverable bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
             <div class="flex justify-between items-center mb-5">
                 <h2 class="text-lg font-bold text-gray-800">Lanjutkan Belajar</h2>
                 <a href="#" class="text-sm font-semibold text-green-brand hover:underline">Lihat Semua</a>
@@ -148,7 +148,7 @@
         </div>
 
         {{-- Pencapaian Belajar --}}
-        <div class="lg:col-span-3 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+        <div class="lg:col-span-3 hoverable bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
             <div class="flex justify-between items-center mb-5">
                 <h2 class="text-lg font-bold text-gray-800">Pencapaian Belajar Anda</h2>
                 <a href="{{ route('profil') }}" class="text-sm font-semibold text-green-brand hover:underline">Lihat Semua</a>

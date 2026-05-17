@@ -15,7 +15,7 @@
 @section('content')
 <div class="flex gap-6 h-[calc(100vh-12rem)]">
     {{-- Chat List --}}
-    <div class="w-full md:w-1/3 lg:w-[350px] bg-white rounded-3xl shadow-sm border border-gray-200 flex flex-col overflow-hidden shrink-0">
+    <div class="w-full md:w-1/3 lg:w-[350px] hoverable bg-white rounded-3xl shadow-sm border border-gray-200 flex flex-col overflow-hidden shrink-0">
         <div class="p-6 pb-4 border-b border-gray-100">
             <div class="flex justify-between items-center mb-4">
                 <h2 class="text-xl font-bold text-gray-900">Pesan</h2>
